@@ -53,7 +53,6 @@
   --radius-sm: 8px;
   --topbar-h: 60px;
   --log-h: 104px;
-  --panel-w: min(780px, 62vw);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -319,57 +318,74 @@ kbd {
 [data-layout="map"] .stage.is-booted .visitor { transition: opacity .4s var(--ease) var(--delay, 0s); }
 html.js [data-layout="map"] .panel { display: none; }
 
-/* --- Modo riel: panel abierto en pantalla ancha --- */
+/* --- Modo riel: panel abierto en pantalla ancha. El contenido manda; el mapa queda como riel angosto --- */
 [data-layout="rail"] .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  grid-template-columns: 96px minmax(0, 1fr);
 }
-[data-layout="rail"] .stage,
+[data-layout="rail"] .stage {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px;
+  padding: 16px 0 20px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background-image: none;
+  background: var(--bg);
+}
+[data-layout="rail"] .visitor,
+[data-layout="rail"] .edges,
+[data-layout="stack"] .edges,
+[data-layout="stack"] .visitor { display: none; }
+[data-layout="rail"] .hub { width: auto; padding: 0; border: 0; background: none; }
+[data-layout="rail"] .hub-id { margin: 0; }
+[data-layout="rail"] .hub-id > div,
+[data-layout="rail"] .hub h1,
+[data-layout="rail"] .hub-lead,
+[data-layout="rail"] .hub-actions { display: none; }
+[data-layout="rail"] .avatar { width: 44px; height: 44px; }
+[data-layout="rail"] .nodes { width: 100%; }
+[data-layout="rail"] .nodes ol { position: relative; display: grid; gap: 6px; justify-items: center; }
+[data-layout="rail"] .nodes ol::before {
+  content: ""; position: absolute; left: 50%; top: -14px; bottom: 24px;
+  border-left: 1.5px solid var(--edge);
+}
+[data-layout="rail"] .node {
+  position: relative;
+  width: 80px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  row-gap: 5px;
+  padding: 9px 4px 8px;
+  border-color: transparent;
+  background: var(--bg);
+  text-align: center;
+}
+[data-layout="rail"] .node:hover { transform: none; background: var(--surface-alt); border-color: transparent; }
+[data-layout="rail"] .node[aria-current="page"] { background: var(--tag-bg); border-color: var(--primary); }
+[data-layout="rail"] .node-icon { width: 36px; height: 36px; }
+[data-layout="rail"] .node-label { font: 500 .71875rem/1.2 var(--font-body); letter-spacing: 0; }
+[data-layout="rail"] .node-meta,
+[data-layout="rail"] .node-key { display: none; }
+[data-layout="rail"] .node-status { position: absolute; top: 8px; right: 14px; width: 6px; height: 6px; margin: 0; }
+
 [data-layout="stack"] .stage {
   display: flex; flex-direction: column; align-items: center;
   gap: 18px;
   padding: 28px 24px;
   overflow-y: auto;
 }
-[data-layout="rail"] .visitor,
-[data-layout="rail"] .edges,
-[data-layout="stack"] .edges,
-[data-layout="stack"] .visitor { display: none; }
-[data-layout="rail"] .hub { width: 100%; max-width: 300px; padding: 16px 18px; }
-[data-layout="rail"] .hub-id { margin-bottom: 0; }
-[data-layout="rail"] .hub h1,
-[data-layout="rail"] .hub-lead,
-[data-layout="rail"] .hub-actions { display: none; }
-[data-layout="rail"] .nodes,
-[data-layout="stack"] .nodes { width: 100%; max-width: 300px; }
-[data-layout="stack"] .nodes { max-width: 520px; }
-
-/* Bus vertical que conecta los nodos en riel y móvil */
-[data-layout="rail"] .nodes ol,
-[data-layout="stack"] .nodes ol {
-  position: relative;
-  display: grid; gap: 10px;
-  padding-left: 22px;
-}
-[data-layout="rail"] .nodes ol::before,
+[data-layout="stack"] .nodes { width: 100%; max-width: 520px; }
+[data-layout="stack"] .nodes ol { position: relative; display: grid; gap: 10px; padding-left: 22px; }
 [data-layout="stack"] .nodes ol::before {
-  content: ""; position: absolute;
-  left: 6px; top: -18px; bottom: 30px;
+  content: ""; position: absolute; left: 6px; top: -18px; bottom: 30px;
   border-left: 1.5px solid var(--edge);
 }
-[data-layout="rail"] .nodes li,
 [data-layout="stack"] .nodes li { position: relative; }
-[data-layout="rail"] .nodes li::before,
 [data-layout="stack"] .nodes li::before {
-  content: ""; position: absolute;
-  left: -16px; top: 50%; width: 16px;
+  content: ""; position: absolute; left: -16px; top: 50%; width: 16px;
   border-top: 1.5px solid var(--edge);
 }
-[data-layout="rail"] .nodes li:has(.node[aria-current="page"])::before { border-color: var(--primary); }
-[data-layout="rail"] .node,
 [data-layout="stack"] .node { width: 100%; }
-[data-layout="rail"] .node-key { display: none; }
-[data-layout="rail"] .node-meta { display: none; }
 
 /* --- Modo apilado (móvil y pantallas bajas) --- */
 [data-layout="stack"] .hub { width: 100%; max-width: 520px; }
@@ -394,7 +410,7 @@ html.js [data-layout="map"] .panel { display: none; }
 }
 .panel-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 16px 10px 10px;
+  padding: 10px 20px 10px 12px;
   border-bottom: 1px solid var(--border);
 }
 .panel-close .icon { width: 18px; height: 18px; }
@@ -406,8 +422,18 @@ html.js [data-layout="map"] .panel { display: none; }
 .req-path { color: var(--text); }
 .req-status { color: var(--success); }
 
-.js .panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 36px 44px 48px; }
-.js .view { max-width: 720px; }
+.js .panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 40px 48px 56px; container-type: inline-size; }
+.js .view { max-width: 920px; margin: 0 auto; }
+[data-layout="rail"] .panel { border-left: 0; }
+
+/* Con espacio, el diagrama de Quinde va al lado del texto */
+@container (min-width: 860px) {
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: 40px; align-items: start; }
+  .feature > * { grid-column: 1; }
+  .feature > .arch { grid-column: 2; grid-row: 1 / span 7; position: sticky; top: 0; }
+  .view .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .view .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+}
 .js .view.is-entering { animation: enter .35s var(--ease); }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 
@@ -543,7 +569,7 @@ html.js [data-layout="map"] .panel { display: none; }
 
 /* Navegación entre secciones */
 .panel-pager {
-  max-width: 720px;
+  max-width: 920px; margin-left: auto; margin-right: auto;
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
   margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
 }
@@ -592,7 +618,6 @@ html:not(.js) .panel-body { padding: 32px 20px; max-width: 760px; margin: 0 auto
 html:not(.js) .view { margin-bottom: 64px; }
 
 /* ===== Responsive ===== */
-@media (max-width: 1100px) { :root { --panel-w: min(680px, 64vw); } }
 
 @media (max-width: 720px) {
   :root { --topbar-h: 56px; --log-h: 64px; }

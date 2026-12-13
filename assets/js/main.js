@@ -449,7 +449,7 @@ var CONFIG = {
 
   // Evita el salto nativo del navegador al ancla del hash
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  function resetScroll() { document.querySelector(".workspace").scrollTop = 0; document.querySelector(".app").scrollTop = 0; window.scrollTo(0, 0); }
+  function resetScroll() { panelBody.scrollTop = 0; document.querySelector(".workspace").scrollTop = 0; document.querySelector(".app").scrollTop = 0; window.scrollTo(0, 0); }
   window.addEventListener("load", resetScroll);
 
   var initial = routeFromHash();
@@ -461,6 +461,7 @@ var CONFIG = {
     setLayout(desiredLayout());
     logSys("gateway listening on " + location.host);
     logReq("GET", "/" + initial, rand(6, 24));
+    requestAnimationFrame(resetScroll);
   } else {
     setLayout(desiredLayout());
     boot();
