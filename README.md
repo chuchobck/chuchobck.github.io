@@ -68,6 +68,10 @@ python3 -m http.server 8000
 - **Nuevo proyecto:** copia un `<li class="project">` dentro de `#project-list`. Ponle `data-cat` con una o varias categorías (`backend`, `fullstack`, `ia`, `auto`) y agrega sus claves en inglés.
 - **Colores:** todos están como variables al inicio de `styles.css`, en `[data-theme="light"]` y `[data-theme="dark"]`.
 
+## Caché
+
+GitHub Pages guarda los archivos unos 10 minutos. Cuando cambies `styles.css`, `i18n.js` o `main.js`, sube el número `?v=` en sus enlaces de `index.html` para que los visitantes vean el cambio enseguida.
+
 ## Accesibilidad (IHC) incluida
 
 - Contraste WCAG AA o superior en todos los textos, en ambos temas
