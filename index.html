@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wismar Benítez | Backend &amp; full-stack developer</title>
   <meta name="description" content="Portafolio de Wismar Benítez: desarrollador backend y full-stack en Ecuador. Node.js, TypeScript, NestJS y PostgreSQL. Fundador de Axon.">
   <meta name="author" content="Wismar Benítez">
@@ -26,9 +26,10 @@
       try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-      document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.setAttribute('lang', l);
-      document.documentElement.classList.add('js');
+      var d = document.documentElement;
+      d.setAttribute('data-theme', t);
+      d.setAttribute('lang', l);
+      d.classList.add('js');
     })();
   </script>
 
@@ -38,348 +39,362 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <a class="skip-link" href="#hub-title" data-i18n="skip">Saltar al contenido</a>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Wismar Benítez, inicio" data-i18n-attr="aria-label:brandLabel">
+  <div class="app">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <a class="brand" href="#" data-home aria-label="Wismar Benítez, volver al mapa" data-i18n-attr="aria-label:brandLabel">
         <span class="brand-mark" aria-hidden="true">WB</span>
-        <span class="brand-name">Wismar Benítez</span>
+        <span class="brand-path"><span class="brand-host">wismar.dev</span><span class="brand-route" id="brand-route"></span></span>
       </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Principal" data-i18n-attr="aria-label:navLabel">
-        <ul>
-          <li><a href="#proyectos" data-i18n="navProjects">Proyectos</a></li>
-          <li><a href="#experiencia" data-i18n="navExperience">Experiencia</a></li>
-          <li><a href="#stack" data-i18n="navStack">Stack</a></li>
-          <li><a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a></li>
-          <li><a href="#contacto" data-i18n="navContact">Contacto</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Switch to English">
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm cv-link" href="assets/cv/Wismar-Benitez-CV.pdf" download data-i18n="ctaCvShort">CV</a>
+        <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch to English">
           <span class="lang-code" aria-hidden="true">EN</span>
         </button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
           <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú" data-i18n-attr="aria-label:menuOpen">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main" tabindex="-1">
+    <main class="workspace" id="main">
+      <!-- Mapa -->
+      <div class="stage" id="stage">
+        <svg class="edges" id="edges" aria-hidden="true"></svg>
 
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-id">
+        <div class="visitor" id="visitor" aria-hidden="true">
+          <span class="visitor-dot"></span>
+          <span class="visitor-label" data-i18n="visitorYou">Tú</span>
+          <span class="visitor-hint" data-i18n="visitorHint">elige un servicio para explorar</span>
+        </div>
+
+        <section class="hub" id="hub" aria-labelledby="hub-title">
+          <div class="hub-id">
             <picture>
               <source srcset="assets/img/wismar-avatar.webp" type="image/webp">
               <img class="avatar" src="assets/img/wismar-avatar.jpg" width="56" height="56" alt="Foto de Wismar Benítez" data-i18n-attr="alt:photoAlt">
             </picture>
-            <p class="status-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="status">Disponible para pasantías y trabajo remoto</span></p>
+            <div>
+              <p class="hub-name">Wismar Benítez</p>
+              <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="status">Disponible para pasantías y remoto</span></p>
+            </div>
           </div>
-          <h1 id="hero-title" data-i18n="heroTitle">Diseño backends que aguantan producción.</h1>
-          <p class="hero-lead" data-i18n="heroLead">Soy Wismar Benítez, estudiante de Ingeniería de Sistemas en la PUCE y fundador de Axon. Trabajo con Node.js, TypeScript, NestJS y PostgreSQL, y me importa que un sistema funcione igual de bien a las 3 a. m. que en la demo.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#proyectos" data-i18n="ctaProjects">Ver proyectos</a>
-            <a class="btn btn-secondary" id="cv-link" href="assets/cv/Wismar-Benitez-CV.pdf" download data-i18n="ctaCv">Descargar CV</a>
+          <h1 id="hub-title" tabindex="-1" data-i18n="heroTitle">Diseño backends que aguantan producción.</h1>
+          <p class="hub-lead" data-i18n="hubLead">Estudiante de Ingeniería de Sistemas en la PUCE y fundador de Axon. Trabajo con Node.js, TypeScript, NestJS y PostgreSQL.</p>
+          <div class="hub-actions">
+            <a class="btn btn-primary" href="#projects" data-route="projects" data-i18n="ctaExplore">Explorar proyectos</a>
+            <a class="btn btn-secondary cv-link" href="assets/cv/Wismar-Benitez-CV.pdf" download data-i18n="ctaCv">Descargar CV</a>
           </div>
-          <ul class="hero-links" aria-label="Perfiles" data-i18n-attr="aria-label:profilesLabel">
-            <li><a href="https://github.com/chuchobck" rel="noopener" target="_blank">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              <span>GitHub</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a></li>
-            <li><a href="https://www.linkedin.com/in/wismar-benitez-5a859035a" rel="noopener" target="_blank">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
-              <span>LinkedIn</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a></li>
-          </ul>
-        </div>
+        </section>
 
-        <div class="hero-terminal" aria-hidden="true">
-          <div class="terminal-bar"><span></span><span></span><span></span><p>~/wismar</p></div>
-          <pre class="terminal-body"><code id="terminal-code"></code></pre>
-        </div>
+        <nav class="nodes" aria-label="Secciones del portafolio" data-i18n-attr="aria-label:sectionsLabel">
+          <ol>
+            <li><a class="node" href="#projects" data-route="projects" data-side="left">
+              <span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
+              <span class="node-text"><span class="node-label" data-i18n="navProjects">Proyectos</span><span class="node-meta"><span class="node-route">/projects</span> <span data-i18n="metaProjects">9 proyectos</span></span></span>
+              <span class="node-status" aria-hidden="true"></span><kbd class="node-key" aria-hidden="true">1</kbd>
+            </a></li>
+            <li><a class="node" href="#experience" data-route="experience" data-side="left">
+              <span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+              <span class="node-text"><span class="node-label" data-i18n="navExperience">Experiencia</span><span class="node-meta"><span class="node-route">/experience</span> <span data-i18n="metaExperience">Axon y GAD Rumiñahui</span></span></span>
+              <span class="node-status" aria-hidden="true"></span><kbd class="node-key" aria-hidden="true">2</kbd>
+            </a></li>
+            <li><a class="node" href="#achievements" data-route="achievements" data-side="left">
+              <span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg></span>
+              <span class="node-text"><span class="node-label" data-i18n="navAchievements">Logros</span><span class="node-meta"><span class="node-route">/achievements</span> <span data-i18n="metaAchievements">1.er lugar SONDA</span></span></span>
+              <span class="node-status" aria-hidden="true"></span><kbd class="node-key" aria-hidden="true">3</kbd>
+            </a></li>
+            <li><a class="node" href="#stack" data-route="stack" data-side="right">
+              <span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+              <span class="node-text"><span class="node-label" data-i18n="navStack">Stack</span><span class="node-meta"><span class="node-route">/stack</span> <span data-i18n="metaStack">5 áreas</span></span></span>
+              <span class="node-status" aria-hidden="true"></span><kbd class="node-key" aria-hidden="true">4</kbd>
+            </a></li>
+            <li><a class="node" href="#about" data-route="about" data-side="right">
+              <span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <span class="node-text"><span class="node-label" data-i18n="navAbout">Sobre mí</span><span class="node-meta"><span class="node-route">/about</span> <span data-i18n="metaAbout">PUCE, Sangolquí</span></span></span>
+              <span class="node-status" aria-hidden="true"></span><kbd class="node-key" aria-hidden="true">5</kbd>
+            </a></li>
+            <li><a class="node" href="#contact" data-route="contact" data-side="right">
+              <span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span class="node-text"><span class="node-label" data-i18n="navContact">Contacto</span><span class="node-meta"><span class="node-route">/contact</span> <span data-i18n="metaContact">LinkedIn, GitHub</span></span></span>
+              <span class="node-status" aria-hidden="true"></span><kbd class="node-key" aria-hidden="true">6</kbd>
+            </a></li>
+          </ol>
+        </nav>
+        <svg class="packet-layer" id="packet-layer" aria-hidden="true"></svg>
       </div>
 
-      <div class="container">
-        <ul class="proof" aria-label="Logros" data-i18n-attr="aria-label:proofLabel">
-          <li><strong data-i18n="proof1a">1.er lugar</strong><span data-i18n="proof1b">de 74 ideas en el SONDA SafeCity Tech Challenge 2026</span></li>
-          <li><strong data-i18n="proof2a">1.014</strong><span data-i18n="proof2b">pruebas e2e en la API de vuelos Quinde</span></li>
-          <li><strong>9 M+</strong><span data-i18n="proof3b">filas en la base de 400 GB que reestructuré en el GAD de Rumiñahui</span></li>
-          <li><strong>100/100</strong><span data-i18n="proof4b">en el proyecto integrador de e-commerce y POS</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Proyectos -->
-    <section class="section" id="proyectos" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="projects-title" data-i18n="projectsTitle">Proyectos</h2>
-          <p data-i18n="projectsLead">Lo que construí, el problema que resolvía y cómo lo comprobé.</p>
+      <!-- Panel de contenido -->
+      <div class="panel" id="panel">
+        <div class="panel-head">
+          <button type="button" class="btn btn-ghost btn-sm panel-close" id="panel-close">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            <span data-i18n="backToMap">Volver al mapa</span>
+          </button>
+          <p class="panel-request" aria-hidden="true"><span class="req-method">GET</span> <span class="req-path" id="req-path">/</span> <span class="req-status">200 OK</span> <span class="req-time" id="req-time"></span></p>
         </div>
 
-        <!-- Destacado: Quinde -->
-        <article class="feature" aria-labelledby="quinde-title">
-          <div class="feature-copy">
-            <p class="feature-kicker" data-i18n="quindeKicker">Proyecto principal</p>
-            <h3 id="quinde-title">Quinde Flights</h3>
-            <p class="feature-sub" data-i18n="quindeSub">Core de aerolínea para vuelos nacionales de Ecuador, en microservicios.</p>
-            <dl class="case">
-              <div><dt data-i18n="caseProblem">Problema</dt><dd data-i18n="quindeProblem">Un booking necesitaba un core confiable para buscar vuelos, retener cupos, reservar, hacer postventa y check-in sin vender dos veces el mismo asiento.</dd></div>
-              <div><dt data-i18n="caseSolution">Solución</dt><dd data-i18n="quindeSolution">Estuve a cargo del dominio de vuelos: un core en NestJS con las 22 operaciones del contrato, idempotencia, patrón outbox hacia el notifier, gRPC interno para el BFF, identidad OAuth2/JWT con RS256 y JWKS, y trazas con OpenTelemetry.</dd></div>
-              <div><dt data-i18n="caseResult">Resultado</dt><dd data-i18n="quindeResult">38 suites y 1.014 pruebas e2e en CI, validación del contrato con Ajv y pruebas de mutación sobre la autenticación externa.</dd></div>
-            </dl>
-            <ul class="tags" aria-label="Tecnologías" data-i18n-attr="aria-label:techLabel">
-              <li>NestJS</li><li>PostgreSQL</li><li>Prisma</li><li>gRPC</li><li>OpenTelemetry</li><li>Docker</li>
-            </ul>
-            <p class="repo-links">
-              <a href="https://github.com/chuchobck/backend_vuelos" target="_blank" rel="noopener">Core API<span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
-              <a href="https://github.com/chuchobck/gateway_vuelos" target="_blank" rel="noopener">Gateway<span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
-              <a href="https://github.com/chuchobck/identity_vuelos" target="_blank" rel="noopener">Identity<span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
-            </p>
-          </div>
+        <div class="panel-body" id="panel-body">
 
-          <figure class="arch">
-            <svg viewBox="0 0 360 340" role="img" aria-labelledby="arch-title arch-desc">
-              <title id="arch-title" data-i18n="archTitle">Arquitectura de Quinde Flights</title>
-              <desc id="arch-desc" data-i18n="archDesc">Los frontends entran por un gateway, que reparte hacia el BFF, el core de vuelos y el servicio de identidad. El core guarda en PostgreSQL y publica eventos al notifier.</desc>
-              <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arch-arrowhead"/></marker></defs>
-              <g class="arch-lines">
-                <path d="M180 52V80" marker-end="url(#ah)"/>
-                <path d="M180 122 C180 146 55 142 55 166" marker-end="url(#ah)"/>
-                <path d="M180 122V166" marker-end="url(#ah)"/>
-                <path d="M180 122 C180 146 305 142 305 166" marker-end="url(#ah)"/>
-                <path d="M100 188H133" marker-end="url(#ah)"/>
-                <path d="M180 208V256" marker-end="url(#ah)"/>
-                <path d="M225 196 C262 200 307 218 307 256" marker-end="url(#ah)"/>
-              </g>
-              <g class="arch-node"><rect x="90" y="12" width="180" height="40" rx="10"/><text x="180" y="37" data-i18n="archClients">Web, backoffice, móvil</text></g>
-              <g class="arch-node is-edge"><rect x="110" y="82" width="140" height="40" rx="10"/><text x="180" y="107">Gateway</text></g>
-              <g class="arch-node"><rect x="10" y="168" width="90" height="40" rx="10"/><text x="55" y="193">BFF</text></g>
-              <g class="arch-node is-core"><rect x="135" y="168" width="90" height="40" rx="10"/><text x="180" y="193">Core API</text></g>
-              <g class="arch-node"><rect x="260" y="168" width="90" height="40" rx="10"/><text x="305" y="193">Identity</text></g>
-              <g class="arch-node is-data"><rect x="120" y="258" width="120" height="40" rx="10"/><text x="180" y="283">PostgreSQL</text></g>
-              <g class="arch-node"><rect x="262" y="258" width="90" height="40" rx="10"/><text x="307" y="283">Notifier</text></g>
-              <text class="arch-label" x="117" y="181">gRPC</text>
-              <text class="arch-label" x="316" y="238" style="text-anchor:start">outbox</text>
-              <text class="arch-label" x="180" y="328">REST, gRPC, OAuth2, OpenTelemetry</text>
-            </svg>
-            <figcaption data-i18n="archCaption">Cada servicio se despliega por separado; el core publica eventos desde una bandeja outbox dentro de la misma transacción.</figcaption>
-          </figure>
-        </article>
+          <!-- Proyectos -->
+          <section class="view" id="projects" aria-labelledby="projects-title">
+            <header class="view-head">
+              <h2 id="projects-title" tabindex="-1" data-i18n="projectsTitle">Proyectos</h2>
+              <p data-i18n="projectsLead">Lo que construí, el problema que resolvía y cómo lo comprobé.</p>
+            </header>
 
-        <!-- Premio -->
-        <article class="award" aria-labelledby="secutag-title">
-          <div class="award-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>
-          </div>
-          <div class="award-body">
-            <p class="feature-kicker" data-i18n="awardKicker">1.er lugar, SONDA SafeCity Tech Challenge Ecuador 2026</p>
-            <h3 id="secutag-title">SecuTag</h3>
-            <p data-i18n="secutagDesc">Con el equipo Colmena Azul propusimos congelar todas las cuentas bancarias de una persona en menos de 60 segundos desde WhatsApp, más un PIN de coacción que muestra un saldo señuelo, bloquea los fondos reales y envía una alerta silenciosa con la ubicación. Ganamos entre 74 ideas.</p>
-            <p data-i18n="secutagRole">Diseñé la arquitectura de backend e integración: un orquestador por eventos en Node.js y TypeScript, colas con Redis y BullMQ, PostgreSQL con Prisma, webhooks firmados de WhatsApp Cloud API y un gateway bancario simulado con claves de idempotencia.</p>
-            <ul class="tags" aria-label="Tecnologías" data-i18n-attr="aria-label:techLabel">
-              <li>Node.js</li><li>TypeScript</li><li>Redis</li><li>BullMQ</li><li>WhatsApp Cloud API</li><li>Docker</li>
-            </ul>
-          </div>
-        </article>
+            <article class="feature" aria-labelledby="quinde-title">
+              <p class="kicker" data-i18n="quindeKicker">Proyecto principal</p>
+              <h3 id="quinde-title">Quinde Flights</h3>
+              <p class="feature-sub" data-i18n="quindeSub">Core de aerolínea para vuelos nacionales de Ecuador, en microservicios.</p>
 
-        <!-- Filtro + lista -->
-        <div class="filters" role="group" aria-labelledby="filter-label">
-          <span id="filter-label" class="filters-label" data-i18n="filterLabel">Filtrar por área</span>
-          <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">Todos</button>
-          <button type="button" class="chip" data-filter="backend" aria-pressed="false">Backend</button>
-          <button type="button" class="chip" data-filter="fullstack" aria-pressed="false">Full-stack</button>
-          <button type="button" class="chip" data-filter="ia" aria-pressed="false" data-i18n="filterAi">IA y datos</button>
-          <button type="button" class="chip" data-filter="auto" aria-pressed="false" data-i18n="filterAuto">Automatización</button>
-        </div>
-        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+              <figure class="arch">
+                <svg viewBox="0 0 360 340" role="img" aria-labelledby="arch-title arch-desc">
+                  <title id="arch-title" data-i18n="archTitle">Arquitectura de Quinde Flights</title>
+                  <desc id="arch-desc" data-i18n="archDesc">Los frontends entran por un gateway, que reparte hacia el BFF, el core de vuelos y el servicio de identidad. El core guarda en PostgreSQL y publica eventos al notifier.</desc>
+                  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arch-arrowhead"/></marker></defs>
+                  <g class="arch-lines">
+                    <path d="M180 52V80" marker-end="url(#ah)"/>
+                    <path d="M180 122 C180 146 55 142 55 166" marker-end="url(#ah)"/>
+                    <path d="M180 122V166" marker-end="url(#ah)"/>
+                    <path d="M180 122 C180 146 305 142 305 166" marker-end="url(#ah)"/>
+                    <path d="M100 188H133" marker-end="url(#ah)"/>
+                    <path d="M180 208V256" marker-end="url(#ah)"/>
+                    <path d="M225 196 C262 200 307 218 307 256" marker-end="url(#ah)"/>
+                  </g>
+                  <g class="arch-node"><rect x="90" y="12" width="180" height="40" rx="10"/><text x="180" y="37" data-i18n="archClients">Web, backoffice, móvil</text></g>
+                  <g class="arch-node is-edge"><rect x="110" y="82" width="140" height="40" rx="10"/><text x="180" y="107">Gateway</text></g>
+                  <g class="arch-node"><rect x="10" y="168" width="90" height="40" rx="10"/><text x="55" y="193">BFF</text></g>
+                  <g class="arch-node is-core"><rect x="135" y="168" width="90" height="40" rx="10"/><text x="180" y="193">Core API</text></g>
+                  <g class="arch-node"><rect x="260" y="168" width="90" height="40" rx="10"/><text x="305" y="193">Identity</text></g>
+                  <g class="arch-node is-data"><rect x="120" y="258" width="120" height="40" rx="10"/><text x="180" y="283">PostgreSQL</text></g>
+                  <g class="arch-node"><rect x="262" y="258" width="90" height="40" rx="10"/><text x="307" y="283">Notifier</text></g>
+                  <text class="arch-label" x="117" y="181">gRPC</text>
+                  <text class="arch-label" x="316" y="238" style="text-anchor:start">outbox</text>
+                  <text class="arch-label" x="180" y="328">REST, gRPC, OAuth2, OpenTelemetry</text>
+                </svg>
+                <figcaption data-i18n="archCaption">Cada servicio se despliega por separado; el core publica eventos desde una bandeja outbox dentro de la misma transacción.</figcaption>
+              </figure>
 
-        <ul class="project-list" id="project-list">
-          <li class="project" data-cat="fullstack ia">
-            <div class="project-main">
-              <h3>VAULT 16</h3>
-              <p data-i18n="vaultDesc">E-commerce de streetwear con inventario por variante, checkout, backoffice y un asistente de compras con IA que busca productos por similitud con pgvector.</p>
-              <ul class="tags"><li>Node.js</li><li>Express</li><li>Prisma</li><li>Supabase</li><li>pgvector</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/backend_VAULT16" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: VAULT 16 <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-          <li class="project" data-cat="auto ia">
-            <div class="project-main">
-              <h3 data-i18n="qtTitle">Quién Tiene</h3>
-              <p data-i18n="qtDesc">Encuentra qué farmacia cercana tiene tu medicina, por WhatsApp. Lee la receta con Gemini y calcula la distancia a pie con Google Maps. Hecho para el reto Innovating Together del DevFest Quito 2026.</p>
-              <ul class="tags"><li>TypeScript</li><li>WhatsApp</li><li>Gemini</li><li>Google Maps</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/quien_tiene" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: Quién Tiene <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-          <li class="project" data-cat="fullstack backend">
-            <div class="project-main">
-              <h3 data-i18n="barboxTitle">E-commerce y POS BARBOX</h3>
-              <p data-i18n="barboxDesc">Proyecto integrador calificado con 100/100: un backend con 28 modelos relacionales que sirve a un e-commerce en React 19, un POS y un backoffice. JWT con roles, auditoría de cada cambio, pagos con PayPal y el e-commerce bajo WCAG 2.2 AA.</p>
-              <ul class="tags"><li>Node.js</li><li>PostgreSQL</li><li>Prisma</li><li>React 19</li><li>Jest</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/backend_BARBOX" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: BARBOX <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-          <li class="project" data-cat="backend">
-            <div class="project-main">
-              <h3 data-i18n="mbTitle">POS e inventario de escritorio</h3>
-              <p data-i18n="mbDesc">Aplicación MVC en Python a partir de una ingeniería de requerimientos real: 26 tablas en 3FN, 13 servicios transaccionales, acceso por roles, auditoría con valores antes y después, reportes en PDF y Excel, y más de 3.700 líneas de pruebas.</p>
-              <ul class="tags"><li>Python</li><li>CustomTkinter</li><li>SQLite</li><li>ReportLab</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/Mil_Burbujas" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: Mil Burbujas <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-          <li class="project" data-cat="ia">
-            <div class="project-main">
-              <h3>PhishGuard</h3>
-              <p data-i18n="pgDesc">Detector de phishing con una red neuronal: preparación de datos, entrenamiento y evaluación del modelo.</p>
-              <ul class="tags"><li>Python</li><li>Jupyter</li><li data-i18n="tagNN">Redes neuronales</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/Phishing_AI_redneuronal" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: PhishGuard <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-          <li class="project" data-cat="ia">
-            <div class="project-main">
-              <h3 data-i18n="clTitle">Segmentación de tarjetahabientes</h3>
-              <p data-i18n="clDesc">Clustering para agrupar clientes de tarjetas de crédito según cómo usan su tarjeta, pensado para campañas por segmento.</p>
-              <ul class="tags"><li>Python</li><li>Jupyter</li><li>Clustering</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/clustering-segmentacion-tarjetas" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: clustering <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-          <li class="project" data-cat="fullstack auto">
-            <div class="project-main">
-              <h3>Bocadoo</h3>
-              <p data-i18n="bocDesc">Prototipo para restaurantes de almuerzos: planes mensuales, cuentas por cobrar y menú del día, diseñado a partir de entrevistas con dueños de restaurantes.</p>
-              <ul class="tags"><li>TypeScript</li><li>Node.js</li></ul>
-            </div>
-            <a class="project-link" href="https://github.com/chuchobck/bck-bocadoo" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: Bocadoo <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
-          </li>
-        </ul>
-        <p class="more-link"><a href="https://github.com/chuchobck?tab=repositories" target="_blank" rel="noopener"><span data-i18n="allRepos">Ver todos los repositorios en GitHub</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a></p>
-      </div>
-    </section>
-
-    <!-- Experiencia -->
-    <section class="section section-alt" id="experiencia" aria-labelledby="exp-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="exp-title" data-i18n="expTitle">Experiencia</h2>
-          <p data-i18n="expLead">Del más reciente al más antiguo.</p>
-        </div>
-        <ol class="timeline">
-          <li class="tl-item">
-            <div class="tl-when"><span data-i18n="now">Actualidad</span></div>
-            <div class="tl-body">
-              <h3 data-i18n="axonRole">Fundador, Axon</h3>
-              <p class="tl-meta" data-i18n="axonMeta">Software y automatización para negocios en Ecuador</p>
-              <p data-i18n="axonDesc">Construyo sistemas de agendamiento inteligente y atención por WhatsApp para clínicas y negocios locales, además de productos SaaS multiempresa para gimnasios, canchas deportivas y pedidos.</p>
-              <ul class="tags"><li>Node.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Evolution API</li><li>n8n</li><li>Hetzner</li><li>Railway</li></ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-when"><span data-i18n="gadWhen">abr – jun 2026</span></div>
-            <div class="tl-body">
-              <h3 data-i18n="gadRole">Pasante de bases de datos, GAD Municipal de Rumiñahui</h3>
-              <p class="tl-meta" data-i18n="gadMeta">Sangolquí, presencial</p>
-              <p data-i18n="gadDesc">Reestructuré una base de SQL Server 2019 de unos 400 GB, cuya tabla principal tiene más de 9 millones de filas y 412 columnas.</p>
-              <ul class="bullets">
-                <li data-i18n="gad1">Reconstruí la clave primaria y 19 índices no agrupados.</li>
-                <li data-i18n="gad2">Normalicé tipos de datos y agregué claves foráneas en 32 tablas dependientes.</li>
-                <li data-i18n="gad3">Eliminé 71 procedimientos almacenados heredados.</li>
-                <li data-i18n="gad4">Subí la documentación del diccionario de datos del 84,0 % al 87,6 % de las columnas.</li>
+              <dl class="case">
+                <div><dt data-i18n="caseProblem">Problema</dt><dd data-i18n="quindeProblem">Un booking necesitaba un core confiable para buscar vuelos, retener cupos, reservar, hacer postventa y check-in sin vender dos veces el mismo asiento.</dd></div>
+                <div><dt data-i18n="caseSolution">Solución</dt><dd data-i18n="quindeSolution">Estuve a cargo del dominio de vuelos: un core en NestJS con las 22 operaciones del contrato, idempotencia, patrón outbox hacia el notifier, gRPC interno para el BFF, identidad OAuth2/JWT con RS256 y JWKS, y trazas con OpenTelemetry.</dd></div>
+                <div><dt data-i18n="caseResult">Resultado</dt><dd data-i18n="quindeResult">38 suites y 1.014 pruebas e2e en CI, validación del contrato con Ajv y pruebas de mutación sobre la autenticación externa.</dd></div>
+              </dl>
+              <ul class="tags" aria-label="Tecnologías" data-i18n-attr="aria-label:techLabel">
+                <li>NestJS</li><li>PostgreSQL</li><li>Prisma</li><li>gRPC</li><li>OpenTelemetry</li><li>Docker</li>
               </ul>
-              <p class="tl-note" data-i18n="gadNote">Cada script se validó primero sobre una restauración completa de la copia de producción, con su script de reversión.</p>
+              <p class="repo-links">
+                <a href="https://github.com/chuchobck/backend_vuelos" target="_blank" rel="noopener">Core API<span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
+                <a href="https://github.com/chuchobck/gateway_vuelos" target="_blank" rel="noopener">Gateway<span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
+                <a href="https://github.com/chuchobck/identity_vuelos" target="_blank" rel="noopener">Identity<span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
+              </p>
+            </article>
+
+            <article class="award" id="secutag" aria-labelledby="secutag-title">
+              <div class="award-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>
+              </div>
+              <div>
+                <p class="kicker" data-i18n="awardKicker">1.er lugar, SONDA SafeCity Tech Challenge Ecuador 2026</p>
+                <h3 id="secutag-title">SecuTag</h3>
+                <p data-i18n="secutagDesc">Con el equipo Colmena Azul propusimos congelar todas las cuentas bancarias de una persona en menos de 60 segundos desde WhatsApp, más un PIN de coacción que muestra un saldo señuelo, bloquea los fondos reales y envía una alerta silenciosa con la ubicación. Ganamos entre 74 ideas.</p>
+                <p data-i18n="secutagRole">Diseñé la arquitectura de backend e integración: un orquestador por eventos en Node.js y TypeScript, colas con Redis y BullMQ, PostgreSQL con Prisma, webhooks firmados de WhatsApp Cloud API y un gateway bancario simulado con claves de idempotencia.</p>
+                <ul class="tags" aria-label="Tecnologías" data-i18n-attr="aria-label:techLabel">
+                  <li>Node.js</li><li>TypeScript</li><li>Redis</li><li>BullMQ</li><li>WhatsApp Cloud API</li><li>Docker</li>
+                </ul>
+              </div>
+            </article>
+
+            <div class="filters" role="group" aria-labelledby="filter-label">
+              <span id="filter-label" class="filters-label" data-i18n="filterLabel">Filtrar por área</span>
+              <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">Todos</button>
+              <button type="button" class="chip" data-filter="backend" aria-pressed="false">Backend</button>
+              <button type="button" class="chip" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+              <button type="button" class="chip" data-filter="ia" aria-pressed="false" data-i18n="filterAi">IA y datos</button>
+              <button type="button" class="chip" data-filter="auto" aria-pressed="false" data-i18n="filterAuto">Automatización</button>
             </div>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <p class="sr-only" id="filter-status" aria-live="polite"></p>
 
-    <!-- Stack -->
-    <section class="section" id="stack" aria-labelledby="stack-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="stack-title" data-i18n="stackTitle">Stack</h2>
-          <p data-i18n="stackLead">Las herramientas con las que he entregado proyectos, no solo las que he probado.</p>
-        </div>
-        <div class="stack-grid">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <ul class="tags"><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Prisma</li><li>gRPC</li><li>Redis + BullMQ</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3 data-i18n="stackDb">Bases de datos</h3>
-            <ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>Supabase</li><li>pgvector</li><li>SQLite</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3 data-i18n="stackFront">Frontend y móvil</h3>
-            <ul class="tags"><li>React</li><li>React Native + Expo</li><li>Astro</li><li>Kotlin + Jetpack Compose</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3 data-i18n="stackAuto">Automatización e IA</h3>
-            <ul class="tags"><li>n8n</li><li>Evolution API</li><li>WhatsApp Cloud API</li><li>Gemini</li><li>Python + Jupyter</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3 data-i18n="stackInfra">Infraestructura y calidad</h3>
-            <ul class="tags"><li>Docker</li><li>Hetzner</li><li>Railway</li><li>Render</li><li>Vercel</li><li>GitHub Actions</li><li>OpenTelemetry</li><li>Jest + Supertest</li></ul>
-          </div>
+            <ul class="project-list" id="project-list">
+              <li class="project" data-cat="fullstack ia">
+                <h3>VAULT 16</h3>
+                <p data-i18n="vaultDesc">E-commerce de streetwear con inventario por variante, checkout, backoffice y un asistente de compras con IA que busca productos por similitud con pgvector.</p>
+                <ul class="tags"><li>Node.js</li><li>Express</li><li>Prisma</li><li>Supabase</li><li>pgvector</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/backend_VAULT16" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: VAULT 16 <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+              <li class="project" data-cat="auto ia">
+                <h3 data-i18n="qtTitle">Quién Tiene</h3>
+                <p data-i18n="qtDesc">Encuentra qué farmacia cercana tiene tu medicina, por WhatsApp. Lee la receta con Gemini y calcula la distancia a pie con Google Maps. Hecho para el reto Innovating Together del DevFest Quito 2026.</p>
+                <ul class="tags"><li>TypeScript</li><li>WhatsApp</li><li>Gemini</li><li>Google Maps</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/quien_tiene" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: Quién Tiene <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+              <li class="project" data-cat="fullstack backend">
+                <h3 data-i18n="barboxTitle">E-commerce y POS BARBOX</h3>
+                <p data-i18n="barboxDesc">Proyecto integrador calificado con 100/100: un backend con 28 modelos relacionales que sirve a un e-commerce en React 19, un POS y un backoffice. JWT con roles, auditoría de cada cambio, pagos con PayPal y el e-commerce bajo WCAG 2.2 AA.</p>
+                <ul class="tags"><li>Node.js</li><li>PostgreSQL</li><li>Prisma</li><li>React 19</li><li>Jest</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/backend_BARBOX" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: BARBOX <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+              <li class="project" data-cat="backend">
+                <h3 data-i18n="mbTitle">POS e inventario de escritorio</h3>
+                <p data-i18n="mbDesc">Aplicación MVC en Python a partir de una ingeniería de requerimientos real: 26 tablas en 3FN, 13 servicios transaccionales, acceso por roles, auditoría con valores antes y después, reportes en PDF y Excel, y más de 3.700 líneas de pruebas.</p>
+                <ul class="tags"><li>Python</li><li>CustomTkinter</li><li>SQLite</li><li>ReportLab</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/Mil_Burbujas" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: Mil Burbujas <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+              <li class="project" data-cat="ia">
+                <h3>PhishGuard</h3>
+                <p data-i18n="pgDesc">Detector de phishing con una red neuronal: preparación de datos, entrenamiento y evaluación del modelo.</p>
+                <ul class="tags"><li>Python</li><li>Jupyter</li><li data-i18n="tagNN">Redes neuronales</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/Phishing_AI_redneuronal" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: PhishGuard <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+              <li class="project" data-cat="ia">
+                <h3 data-i18n="clTitle">Segmentación de tarjetahabientes</h3>
+                <p data-i18n="clDesc">Clustering para agrupar clientes de tarjetas de crédito según cómo usan su tarjeta, pensado para campañas por segmento.</p>
+                <ul class="tags"><li>Python</li><li>Jupyter</li><li>Clustering</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/clustering-segmentacion-tarjetas" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: clustering <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+              <li class="project" data-cat="fullstack auto">
+                <h3>Bocadoo</h3>
+                <p data-i18n="bocDesc">Prototipo para restaurantes de almuerzos: planes mensuales, cuentas por cobrar y menú del día, diseñado a partir de entrevistas con dueños de restaurantes.</p>
+                <ul class="tags"><li>TypeScript</li><li>Node.js</li></ul>
+                <a class="project-link" href="https://github.com/chuchobck/bck-bocadoo" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver repositorio</span><span class="sr-only">: Bocadoo <span data-i18n="newTab">(se abre en otra pestaña)</span></span></a>
+              </li>
+            </ul>
+            <p class="more-link"><a href="https://github.com/chuchobck?tab=repositories" target="_blank" rel="noopener"><span data-i18n="allRepos">Ver todos los repositorios en GitHub</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a></p>
+          </section>
+
+          <!-- Experiencia -->
+          <section class="view" id="experience" aria-labelledby="exp-title">
+            <header class="view-head">
+              <h2 id="exp-title" tabindex="-1" data-i18n="expTitle">Experiencia</h2>
+              <p data-i18n="expLead">Del más reciente al más antiguo.</p>
+            </header>
+            <ol class="timeline">
+              <li class="tl-item">
+                <p class="tl-when" data-i18n="now">Actualidad</p>
+                <h3 data-i18n="axonRole">Fundador, Axon</h3>
+                <p class="tl-meta" data-i18n="axonMeta">Software y automatización para negocios en Ecuador</p>
+                <p data-i18n="axonDesc">Construyo sistemas de agendamiento inteligente y atención por WhatsApp para clínicas y negocios locales, además de productos SaaS multiempresa para gimnasios, canchas deportivas y pedidos.</p>
+                <ul class="tags"><li>Node.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Evolution API</li><li>n8n</li><li>Hetzner</li><li>Railway</li></ul>
+              </li>
+              <li class="tl-item">
+                <p class="tl-when" data-i18n="gadWhen">abr – jun 2026</p>
+                <h3 data-i18n="gadRole">Pasante de bases de datos, GAD Municipal de Rumiñahui</h3>
+                <p class="tl-meta" data-i18n="gadMeta">Sangolquí, presencial</p>
+                <p data-i18n="gadDesc">Reestructuré una base de SQL Server 2019 de unos 400 GB, cuya tabla principal tiene más de 9 millones de filas y 412 columnas.</p>
+                <ul class="bullets">
+                  <li data-i18n="gad1">Reconstruí la clave primaria y 19 índices no agrupados.</li>
+                  <li data-i18n="gad2">Normalicé tipos de datos y agregué claves foráneas en 32 tablas dependientes.</li>
+                  <li data-i18n="gad3">Eliminé 71 procedimientos almacenados heredados.</li>
+                  <li data-i18n="gad4">Subí la documentación del diccionario de datos del 84,0 % al 87,6 % de las columnas.</li>
+                </ul>
+                <p class="tl-note" data-i18n="gadNote">Cada script se validó primero sobre una restauración completa de la copia de producción, con su script de reversión.</p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Logros -->
+          <section class="view" id="achievements" aria-labelledby="ach-title">
+            <header class="view-head">
+              <h2 id="ach-title" tabindex="-1" data-i18n="achTitle">Logros</h2>
+              <p data-i18n="achLead">Números que se pueden comprobar.</p>
+            </header>
+            <ul class="metrics">
+              <li>
+                <strong data-i18n="proof1a">1.er lugar</strong>
+                <span data-i18n="proof1b">de 74 ideas en el SONDA SafeCity Tech Challenge 2026</span>
+                <a href="#projects" data-route="projects" data-focus="secutag" data-i18n="seeSecutag">Ver SecuTag</a>
+              </li>
+              <li>
+                <strong data-i18n="proof2a">1.014</strong>
+                <span data-i18n="proof2b">pruebas e2e en la API de vuelos Quinde</span>
+                <a href="#projects" data-route="projects" data-i18n="seeQuinde">Ver Quinde Flights</a>
+              </li>
+              <li>
+                <strong>9 M+</strong>
+                <span data-i18n="proof3b">filas en la base de 400 GB que reestructuré en el GAD de Rumiñahui</span>
+                <a href="#experience" data-route="experience" data-i18n="seeInternship">Ver la pasantía</a>
+              </li>
+              <li>
+                <strong>100/100</strong>
+                <span data-i18n="proof4b">en el proyecto integrador de e-commerce y POS</span>
+                <a href="#projects" data-route="projects" data-i18n="seeBarbox">Ver BARBOX</a>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Stack -->
+          <section class="view" id="stack" aria-labelledby="stack-title">
+            <header class="view-head">
+              <h2 id="stack-title" tabindex="-1" data-i18n="stackTitle">Stack</h2>
+              <p data-i18n="stackLead">Las herramientas con las que he entregado proyectos, no solo las que he probado.</p>
+            </header>
+            <div class="stack-grid">
+              <div class="stack-group"><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express</li><li>Prisma</li><li>gRPC</li><li>Redis + BullMQ</li></ul></div>
+              <div class="stack-group"><h3 data-i18n="stackDb">Bases de datos</h3><ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>Supabase</li><li>pgvector</li><li>SQLite</li></ul></div>
+              <div class="stack-group"><h3 data-i18n="stackFront">Frontend y móvil</h3><ul class="tags"><li>React</li><li>React Native + Expo</li><li>Astro</li><li>Kotlin + Jetpack Compose</li></ul></div>
+              <div class="stack-group"><h3 data-i18n="stackAuto">Automatización e IA</h3><ul class="tags"><li>n8n</li><li>Evolution API</li><li>WhatsApp Cloud API</li><li>Gemini</li><li>Python + Jupyter</li></ul></div>
+              <div class="stack-group"><h3 data-i18n="stackInfra">Infraestructura y calidad</h3><ul class="tags"><li>Docker</li><li>Hetzner</li><li>Railway</li><li>Render</li><li>Vercel</li><li>GitHub Actions</li><li>OpenTelemetry</li><li>Jest + Supertest</li></ul></div>
+            </div>
+          </section>
+
+          <!-- Sobre mí -->
+          <section class="view" id="about" aria-labelledby="about-title">
+            <header class="view-head">
+              <h2 id="about-title" tabindex="-1" data-i18n="aboutTitle">Sobre mí</h2>
+            </header>
+            <div class="about-grid">
+              <picture>
+                <source srcset="assets/img/wismar.webp" type="image/webp">
+                <img class="portrait" src="assets/img/wismar.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Wismar Benítez con traje azul y corbata, sonriendo frente a una pared blanca" data-i18n-attr="alt:portraitAlt">
+              </picture>
+              <div class="about-copy">
+                <p data-i18n="about1">Vivo en el Valle de los Chillos y estudio Ingeniería de Sistemas en la Pontificia Universidad Católica del Ecuador. Empecé haciendo proyectos de clase y terminé fundando Axon, porque vi que muchos negocios de mi zona todavía agendan por cuaderno y responden WhatsApp a mano.</p>
+                <p data-i18n="about2">Me gusta el trabajo que no se ve: contratos bien definidos, errores que explican qué pasó, migraciones con plan de reversión y pruebas que fallan cuando deben. Ahora busco una pasantía en una empresa grande donde aprender de equipos con más experiencia, y proyectos remotos con clientes de EE. UU. y Canadá.</p>
+              </div>
+            </div>
+            <dl class="facts">
+              <div><dt data-i18n="factStudy">Estudios</dt><dd data-i18n="factStudyVal">Ingeniería de Sistemas, PUCE (en curso)</dd></div>
+              <div><dt data-i18n="factLangs">Idiomas</dt><dd data-i18n="factLangsVal">Español nativo, inglés intermedio (B1)</dd></div>
+              <div><dt data-i18n="factPlace">Ubicación</dt><dd data-i18n="factPlaceVal">Sangolquí, Ecuador (UTC−5)</dd></div>
+            </dl>
+          </section>
+
+          <!-- Contacto -->
+          <section class="view" id="contact" aria-labelledby="contact-title">
+            <header class="view-head">
+              <h2 id="contact-title" tabindex="-1" data-i18n="contactTitle">¿Hablamos?</h2>
+              <p data-i18n="contactLead">Si tienes una pasantía, un proyecto o una duda técnica, escríbeme. Suelo responder en menos de un día.</p>
+            </header>
+            <div class="contact-actions">
+              <div class="email-row" id="email-row" hidden>
+                <a class="btn btn-primary" id="email-link" href="#"><span id="email-text"></span></a>
+                <button type="button" class="btn btn-secondary" id="copy-email" data-i18n="copyEmail">Copiar correo</button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <div class="contact-links">
+                <a class="btn btn-secondary" href="https://www.linkedin.com/in/wismar-benitez-5a859035a" target="_blank" rel="noopener"><span data-i18n="writeLinkedin">Escríbeme por LinkedIn</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
+                <a class="btn btn-secondary" href="https://github.com/chuchobck" target="_blank" rel="noopener"><span data-i18n="seeGithub">Ver mi GitHub</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
+                <a class="btn btn-secondary cv-link" href="assets/cv/Wismar-Benitez-CV.pdf" download data-i18n="ctaCv">Descargar CV</a>
+              </div>
+            </div>
+            <p class="colophon"><span data-i18n="footerBuilt">Hecho a mano con HTML, CSS y JavaScript, sin frameworks.</span> © <span id="year">2026</span> Wismar Benítez.</p>
+          </section>
+
+          <nav class="panel-pager" id="panel-pager" aria-label="Secciones vecinas" data-i18n-attr="aria-label:pagerLabel"></nav>
         </div>
       </div>
-    </section>
+    </main>
 
-    <!-- Sobre mí -->
-    <section class="section section-alt" id="sobre-mi" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="about-side">
-          <h2 id="about-title" data-i18n="aboutTitle">Sobre mí</h2>
-          <picture>
-            <source srcset="assets/img/wismar.webp" type="image/webp">
-            <img class="portrait" src="assets/img/wismar.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Wismar Benítez con traje azul y corbata, sonriendo frente a una pared blanca" data-i18n-attr="alt:portraitAlt">
-          </picture>
-        </div>
-        <div class="about-copy">
-          <p data-i18n="about1">Vivo en el Valle de los Chillos y estudio Ingeniería de Sistemas en la Pontificia Universidad Católica del Ecuador. Empecé haciendo proyectos de clase y terminé fundando Axon, porque vi que muchos negocios de mi zona todavía agendan por cuaderno y responden WhatsApp a mano.</p>
-          <p data-i18n="about2">Me gusta el trabajo que no se ve: contratos bien definidos, errores que explican qué pasó, migraciones con plan de reversión y pruebas que fallan cuando deben. Ahora busco una pasantía en una empresa grande donde aprender de equipos con más experiencia, y proyectos remotos con clientes de EE. UU. y Canadá.</p>
-          <dl class="facts">
-            <div><dt data-i18n="factStudy">Estudios</dt><dd data-i18n="factStudyVal">Ingeniería de Sistemas, PUCE (en curso)</dd></div>
-            <div><dt data-i18n="factLangs">Idiomas</dt><dd data-i18n="factLangsVal">Español nativo, inglés intermedio (B1)</dd></div>
-            <div><dt data-i18n="factPlace">Ubicación</dt><dd data-i18n="factPlaceVal">Sangolquí, Ecuador (UTC−5)</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacto -->
-    <section class="section contact" id="contacto" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <h2 id="contact-title" data-i18n="contactTitle">¿Hablamos?</h2>
-        <p data-i18n="contactLead">Si tienes una pasantía, un proyecto o una duda técnica, escríbeme. Suelo responder en menos de un día.</p>
-        <div class="contact-actions">
-          <div class="email-row" id="email-row" hidden>
-            <a class="btn btn-primary" id="email-link" href="#"><span id="email-text"></span></a>
-            <button type="button" class="btn btn-secondary" id="copy-email" data-i18n="copyEmail">Copiar correo</button>
-            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-          </div>
-          <div class="contact-links">
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/wismar-benitez-5a859035a" target="_blank" rel="noopener"><span data-i18n="writeLinkedin">Escríbeme por LinkedIn</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
-            <a class="btn btn-secondary" href="https://github.com/chuchobck" target="_blank" rel="noopener"><span data-i18n="seeGithub">Ver mi GitHub</span><span class="sr-only" data-i18n="newTab">(se abre en otra pestaña)</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Wismar Benítez. <span data-i18n="footerBuilt">Hecho a mano con HTML, CSS y JavaScript, sin frameworks.</span></p>
-      <a href="#top" data-i18n="backTop">Volver arriba</a>
-    </div>
-  </footer>
+    <!-- Consola de peticiones -->
+    <footer class="logbar">
+      <ol class="log" id="log" aria-hidden="true"></ol>
+      <p class="shortcuts"><kbd>1</kbd>–<kbd>6</kbd> <span data-i18n="shortcutOpen">abre un servicio</span> <kbd>Esc</kbd> <span data-i18n="shortcutClose">vuelve al mapa</span></p>
+    </footer>
+  </div>
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>

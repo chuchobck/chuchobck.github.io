@@ -1,6 +1,17 @@
 # Portafolio de Wismar Benítez
 
-Sitio estático (HTML, CSS y JavaScript sin frameworks) en español e inglés, con modo claro y oscuro. Está listo para GitHub Pages.
+Sitio estático (HTML, CSS y JavaScript sin frameworks) en español e inglés, con modo claro y oscuro, publicado en https://chuchobck.github.io
+
+## Cómo funciona
+
+El portafolio no se recorre bajando con scroll: es un **mapa de sistema**. Tu perfil es el gateway y cada sección es un servicio (`/projects`, `/experience`, `/achievements`, `/stack`, `/about`, `/contact`).
+
+- Al elegir un servicio, una petición viaja del visitante al gateway y del gateway al nodo; el mapa se recoge en una barra lateral y el contenido se abre en un panel.
+- La consola de abajo registra cada petición (`GET /projects 200 14 ms`) y hace health checks de vez en cuando.
+- Cada sección tiene su enlace (`https://chuchobck.github.io/#projects`) y el botón atrás del navegador funciona.
+- Atajos: `1`–`6` abre un servicio, `Esc` vuelve al mapa, las flechas recorren los nodos.
+- En pantallas angostas o bajas, el mapa se vuelve una lista de servicios conectados y el panel ocupa toda la pantalla.
+- Con "reducir movimiento" activado no hay animaciones; sin JavaScript se ve como una página normal.
 
 ## Estructura
 
@@ -22,6 +33,8 @@ assets/cv/              Aquí va tu CV en PDF
 2. **CV:** guarda tu CV como `assets/cv/Wismar-Benitez-CV.pdf`. Si el archivo no existe, el botón "Descargar CV" se oculta solo.
 
 ## Publicar en GitHub Pages
+
+Ya está publicado: cada `git push` a `main` se despliega solo en uno o dos minutos. Si algún día lo montas desde cero:
 
 1. En GitHub crea un repositorio público llamado exactamente `chuchobck.github.io`.
 2. Sube el contenido de esta carpeta a la raíz del repositorio:
@@ -51,6 +64,7 @@ python3 -m http.server 8000
 
 - **Texto en español:** edítalo directamente en `index.html`.
 - **Texto en inglés:** busca la misma clave (`data-i18n="..."`) en `assets/js/i18n.js`. Si falta una clave en inglés, se muestra el español y aparece un aviso en la consola.
+- **Contenido de cada servicio:** está en las `<section class="view">` dentro del panel (`#projects`, `#experience`, etc.).
 - **Nuevo proyecto:** copia un `<li class="project">` dentro de `#project-list`. Ponle `data-cat` con una o varias categorías (`backend`, `fullstack`, `ia`, `auto`) y agrega sus claves en inglés.
 - **Colores:** todos están como variables al inicio de `styles.css`, en `[data-theme="light"]` y `[data-theme="dark"]`.
 

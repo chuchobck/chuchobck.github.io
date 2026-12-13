@@ -8,25 +8,42 @@ window.I18N = {
   en: {
     skip: "Skip to content",
     brandLabel: "Wismar Benítez, home",
-    navLabel: "Main",
     navProjects: "Projects",
     navExperience: "Experience",
     navStack: "Stack",
     navAbout: "About",
     navContact: "Contact",
-    menuOpen: "Open menu",
 
     photoAlt: "Photo of Wismar Benítez",
     portraitAlt: "Wismar Benítez in a blue suit and tie, smiling in front of a white wall",
-    status: "Open to internships and remote work",
+    status: "Open to internships and remote",
+    visitorYou: "You",
+    visitorHint: "pick a service to explore",
+    hubLead: "Systems Engineering student at PUCE in Ecuador and founder of Axon. I work with Node.js, TypeScript, NestJS and PostgreSQL.",
+    ctaExplore: "Explore projects",
+    ctaCvShort: "CV",
+    sectionsLabel: "Portfolio sections",
+    navAchievements: "Achievements",
+    metaProjects: "9 projects",
+    metaExperience: "Axon and GAD Rumiñahui",
+    metaAchievements: "1st place SONDA",
+    metaStack: "5 areas",
+    metaAbout: "PUCE, Sangolquí",
+    metaContact: "LinkedIn, GitHub",
+    backToMap: "Back to map",
+    pagerLabel: "Neighbouring sections",
+    shortcutOpen: "opens a service",
+    shortcutClose: "back to map",
+    achTitle: "Achievements",
+    achLead: "Numbers you can check.",
+    seeSecutag: "See SecuTag",
+    seeQuinde: "See Quinde Flights",
+    seeInternship: "See the internship",
+    seeBarbox: "See BARBOX",
     heroTitle: "I build backends that hold up in production.",
-    heroLead: "I'm Wismar Benítez, a Systems Engineering student at PUCE in Ecuador and the founder of Axon. I work with Node.js, TypeScript, NestJS and PostgreSQL, and I care that a system works as well at 3 a.m. as it does in the demo.",
-    ctaProjects: "See projects",
     ctaCv: "Download CV",
-    profilesLabel: "Profiles",
     newTab: "(opens in a new tab)",
 
-    proofLabel: "Highlights",
     proof1a: "1st place",
     proof1b: "out of 74 ideas at the SONDA SafeCity Tech Challenge 2026",
     proof2a: "1,014",
@@ -112,8 +129,7 @@ window.I18N = {
     copyEmail: "Copy email",
     writeLinkedin: "Message me on LinkedIn",
     seeGithub: "See my GitHub",
-    footerBuilt: "Handmade with HTML, CSS and JavaScript, no frameworks.",
-    backTop: "Back to top"
+    footerBuilt: "Handmade with HTML, CSS and JavaScript, no frameworks."
   },
 
   ui: {
@@ -124,12 +140,11 @@ window.I18N = {
       langCode: "EN",
       themeToDark: "Activar modo oscuro",
       themeToLight: "Activar modo claro",
-      menuOpen: "Abrir menú",
-      menuClose: "Cerrar menú",
+      prev: "Anterior",
+      next: "Siguiente",
       copied: "Correo copiado",
       copyFail: "No se pudo copiar. Selecciona el correo y cópialo a mano.",
-      filterStatus: function (n) { return n === 1 ? "Se muestra 1 proyecto" : "Se muestran " + n + " proyectos"; },
-      terminal: { cmd: "curl wismar.dev/api/me", open: ["pasantías", "remoto"] }
+      filterStatus: function (n) { return n === 1 ? "Se muestra 1 proyecto" : "Se muestran " + n + " proyectos"; }
     },
     en: {
       pageTitle: "Wismar Benítez | Backend & full-stack developer",
@@ -138,12 +153,11 @@ window.I18N = {
       langCode: "ES",
       themeToDark: "Switch to dark mode",
       themeToLight: "Switch to light mode",
-      menuOpen: "Open menu",
-      menuClose: "Close menu",
+      prev: "Previous",
+      next: "Next",
       copied: "Email copied",
       copyFail: "Couldn't copy. Select the email and copy it manually.",
-      filterStatus: function (n) { return n === 1 ? "Showing 1 project" : "Showing " + n + " projects"; },
-      terminal: { cmd: "curl wismar.dev/api/me", open: ["internships", "remote"] }
+      filterStatus: function (n) { return n === 1 ? "Showing 1 project" : "Showing " + n + " projects"; }
     }
   }
 };
