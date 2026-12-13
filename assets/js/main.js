@@ -433,11 +433,10 @@ var CONFIG = {
 
   /* ================= CV: si no existe el PDF, se ocultan sus botones ================= */
   var cvLinks = document.querySelectorAll(".cv-link");
+  function showCv() { cvLinks.forEach(function (a) { a.classList.add("is-ready"); }); }
   if (cvLinks.length && location.protocol !== "file:" && window.fetch) {
-    fetch(cvLinks[0].getAttribute("href"), { method: "HEAD" }).then(function (r) {
-      if (!r.ok) cvLinks.forEach(function (a) { a.hidden = true; });
-    }, function () {});
-  }
+    fetch(cvLinks[0].getAttribute("href"), { method: "HEAD" }).then(function (r) { if (r.ok) showCv(); }, function () {});
+  } else { showCv(); }
 
   /* ================= Arranque ================= */
   document.getElementById("year").textContent = String(new Date().getFullYear());
