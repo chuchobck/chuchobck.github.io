@@ -1,7 +1,7 @@
 /* ==== Configuración: edita aquí ==== */
 var CONFIG = {
   // Tu correo de contacto. Si lo dejas vacío, la fila del correo no se muestra.
-  email: ""
+  email: "mateobenitezcaya@gmail.com"
 };
 
 (function () {
